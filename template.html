@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  Template for generating new episode pages.
+  Used by the future CLI uploader / build.py
+
+  Placeholders to replace:
+    {{EPISODE_NUMBER}}      - e.g. "11"
+    {{EPISODE_TITLE}}       - e.g. "Article VII: Stewardship"
+    {{EPISODE_SUBTITLE}}    - e.g. "The duty of caretakers"
+    {{EPISODE_SLUG}}        - URL slug, e.g. "stewardship"
+    {{TRANSISTOR_URL}}      - Full Transistor episode URL
+    {{SHOW_NOTES_HTML}}     - Pre-formatted HTML from show_notes.txt
+    {{ARTICLE_BODY_HTML}}   - Pre-formatted HTML from script.txt
+    {{PREV_SLUG}}           - Previous episode slug (or empty)
+    {{PREV_TITLE}}          - Previous episode title (or empty)
+    {{NEXT_SLUG}}           - Next episode slug (or empty)
+    {{NEXT_TITLE}}          - Next episode title (or empty)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{EPISODE_TITLE}} &middot; Impact Vector</title>
+  <meta name="description" content="{{EPISODE_SUBTITLE}}">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../index.html">Impact Vector</a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Episodes</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="{{TRANSISTOR_URL}}">Listen on Transistor</a></li>
+        </ul>
+      </div>
+    </nav>
+
+  <main class="container">
+    <article>
+      <header class="episode-header">
+        <div class="episode-meta">Episode {{EPISODE_NUMBER}} &middot; Season 1</div>
+        <h1 class="episode-h1">{{EPISODE_TITLE}}</h1>
+        <p class="episode-tagline">{{EPISODE_SUBTITLE}}</p>
+        <a class="listen-link" href="{{TRANSISTOR_URL}}" target="_blank" rel="noopener">
+          Listen on Transistor &rarr;
+        </a>
+      </header>
+
+      <section class="show-notes">
+        <div class="show-notes-label">Show Notes</div>
+{{SHOW_NOTES_HTML}}
+      </section>
+
+      <section class="article-body">
+{{ARTICLE_BODY_HTML}}
+      </section>
+
+      <nav class="episode-nav">
+        <a href="{{PREV_SLUG}}.html">
+          <span class="nav-label">&larr; Previous</span>
+          {{PREV_TITLE}}
+        </a>
+        <a href="{{NEXT_SLUG}}.html" class="nav-next">
+          <span class="nav-label">Next &rarr;</span>
+          {{NEXT_TITLE}}
+        </a>
+      </nav>
+    </article>
+  </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Alutus LLC &middot; <a href="{{TRANSISTOR_URL}}">Listen on Transistor</a></p>
+      </div>
+    </footer>
+</body>
+</html>
